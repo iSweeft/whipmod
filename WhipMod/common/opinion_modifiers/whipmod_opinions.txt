@@ -1,0 +1,11 @@
+whipmod_whipped_opinion = {
+	opinion = -40
+}
+
+whipmod_appalled_opinion = {
+	opinion = -10
+}
+
+whipmod_mercy_opinion = {
+	opinion = 15
+}
