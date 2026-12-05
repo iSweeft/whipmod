@@ -1,0 +1,81 @@
+namespace = whipmod
+
+whipmod.0001 = {
+	hidden = no
+
+	type = character_event
+	title = whipmod.0001.t
+	desc = whipmod.0001.desc
+	theme = default
+
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:whip_target
+		animation = shock
+	}
+
+	trigger = {
+		exists = scope:whip_target
+	}
+
+	option = {
+		name = whipmod.0001.a
+		custom_tooltip = whipmod.0001.a.tt
+		scope:whip_target = {
+			add_stress = 15
+			random = {
+				chance = 25
+				add_trait_force_tooltip = craven
+			}
+			random = {
+				chance = 15
+				set_relation_rival = root
+				custom_tooltip = whipmod.tt.rival
+			}
+		}
+		root = {
+			add_dread = 10
+		}
+	}
+
+	option = {
+		name = whipmod.0001.b
+		custom_tooltip = whipmod.0001.b.tt
+		scope:whip_target = {
+			add_stress = -15
+			add_opinion = { target = root modifier = whipmod_mercy_opinion }
+		}
+		root = {
+			add_piety = 15
+			if = {
+				limit = { has_trait = compassionate }
+				add_stress = -15
+			}
+		}
+	}
+
+	option = {
+		name = whipmod.0001.c
+		custom_tooltip = whipmod.0001.c.tt
+		root = {
+			add_dread = 15
+			add_prestige = 25
+			every_courtier = {
+				limit = {
+					is_adult = yes
+					NOT = { this = scope:whip_target }
+				}
+				add_opinion = { target = root modifier = whipmod_appalled_opinion }
+			}
+		}
+		scope:whip_target = {
+			random = {
+				chance = 20
+				add_trait_force_tooltip = wounded_1
+			}
+		}
+	}
+}
