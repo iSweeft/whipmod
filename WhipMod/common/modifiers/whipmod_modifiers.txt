@@ -1,0 +1,10 @@
+whipmod_recently_whipped_modifier = {
+	opinion_of_liege = -15
+	prowess = -2
+	health = -0.05
+}
+
+whipmod_fearsome_modifier = {
+	dread_baseline_add = 5
+	dread_gain_mult = 0.1
+}
